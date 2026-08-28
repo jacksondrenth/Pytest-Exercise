@@ -21,16 +21,16 @@ import pytest
 from shopcore.coupon import Coupon, CouponError, validate
 
 TODAY = date(2026, 8, 28)
-FUTURE = date(2026, 12, 31)
+FUTURE = date(2027, 8, 28)
 
 
 # ---------------------------------------------------------------- provided
 
 @pytest.mark.req("REQ-CPN-001", "REQ-CPN-004")
 def test_valid_coupon_returns_coupon():
-    c = validate("SAVE-1234", 20, FUTURE, TODAY)
+    c = validate("SAVE-1234", 50, FUTURE, TODAY)
     assert isinstance(c, Coupon)
-    assert c.percent == 20
+    assert c.percent == 50
 
 
 @pytest.mark.req("REQ-CPN-001")
