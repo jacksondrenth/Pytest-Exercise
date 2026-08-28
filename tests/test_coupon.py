@@ -96,7 +96,7 @@ def test_percent_boundaries(percent, ok):
 #     """TODO: expires_on one day before today -> CouponError 'expired'."""
 #     pytest.skip("exercise: write me")
 @pytest.mark.req("REQ-CPN-003")
-@pytest.mark.parametrize("future, today, ok", [
+@pytest.mark.parametrize("date1, date2, ok", [
     (TODAY + timedelta(days=1), TODAY, True), # Expires tomorrow
     (TODAY, TODAY, True), # Boundart point
     (TODAY - timedelta(days=1), TODAY, False), # Expired yesterday
