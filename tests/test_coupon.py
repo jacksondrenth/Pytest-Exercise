@@ -53,19 +53,6 @@ def test_non_digit_suffix_rejected():
         validate("SAVE-12AB", 50, FUTURE, TODAY)
 
 
-# @pytest.mark.req("REQ-CPN-002")
-# def test_percent_below_range_rejected():
-#     with pytest.raises(CouponError, match="percent out of range"):
-#             validate("SAVE-1234", 0, FUTURE, TODAY)
-
-
-# @pytest.mark.req("REQ-CPN-002")
-# def test_percent_above_range_rejected():
-#     """Dead Check"""
-#     with pytest.raises(CouponError, match="percent out of range"):
-#             validate("SAVE-1234", 51, FUTURE, TODAY)
-
-
 @pytest.mark.req("REQ-CPN-002")
 @pytest.mark.parametrize("percent, ok", [
     (25, True),
@@ -82,19 +69,6 @@ def test_percent_boundaries(percent, ok):
             validate("SAVE-1234", percent, FUTURE, TODAY)
 
 
-# @pytest.mark.req("REQ-CPN-003")
-# def test_expires_today_is_still_valid():
-#     """TODO: expires_on == today. REQ-CPN-003 says valid THROUGH the
-#     expiry date inclusive. Read the operator in the source, predict,
-#     run. Classic off-by-one boundary — the everyday twin of the
-#     subnet contains() bug."""
-#     pytest.skip("exercise: write me")
-
-
-# @pytest.mark.req("REQ-CPN-003")
-# def test_expired_yesterday_rejected():
-#     """TODO: expires_on one day before today -> CouponError 'expired'."""
-#     pytest.skip("exercise: write me")
 @pytest.mark.req("REQ-CPN-003")
 @pytest.mark.parametrize("date1, date2, ok", [
     (TODAY + timedelta(days=1), TODAY, True), # Expires tomorrow
