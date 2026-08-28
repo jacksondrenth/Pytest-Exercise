@@ -1,0 +1,29 @@
+2026-08-21 02:47:03,114 INFO  shopcore.account rmalone: ACTIVE -> LOCKED
+2026-08-21 02:47:19,502 WARN  auth.service     rmalone: login attempt while LOCKED (password: match, mfa: FAILED)
+2026-08-21 02:47:19,503 INFO  shopcore.account rmalone: LOCKED -> ACTIVE
+2026-08-21 02:47:24,881 INFO  orders.service   rmalone: order #88231 placed, ship-to address CHANGED
+2026-08-21 02:47:31,006 INFO  orders.service   rmalone: order #88232 placed, gift card $500
+2026-08-21 03:02:44,190 WARN  fraud.monitor    rmalone: velocity alert - 2 orders, new address, night hours
+2026-08-21 09:15:02,773 INFO  support.ticket   rmalone reports "I never logged in last night"
+
+# ------------------------------------------------------------------
+# DEBUGGING EXERCISE (before reading any solutions):
+#
+# A customer's locked account was taken over overnight despite MFA
+# being enabled. Using ONLY this log and the source of account.py,
+# write the defect report:
+#
+#   1. Which log line is the first evidence of wrong behavior —
+#      and why is the 02:47:19,502 WARN line, on its own, NOT yet
+#      evidence of a defect?
+#   2. Which requirement was violated? (REQ ID)
+#   3. Root cause, file:line, with the operator-precedence
+#      explanation written precisely enough for a code review.
+#   4. Which existing test SHOULD have caught it, why did the suite
+#      pass anyway, and which MC/DC vector closes the gap?
+#   5. Minimal fix + the regression test that pins it.
+#
+# Same five-question structure as the duplex-mismatch incident in
+# verification-prep — that is intentional. Master the structure here,
+# reuse it there, then own it Monday.
+# ------------------------------------------------------------------
