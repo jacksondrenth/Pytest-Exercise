@@ -41,3 +41,10 @@
  - Fix: return condition becomes `return subtotal_cents >= 3500`
  - Regression: test_shipping_boundaries rows {0: rejected, 3499: rejected, 3500: valid, 3501: valid}
 
+## Def-004 Points earned system skips silver multiplication rate (REQ_MBR_003)
+ - Evidence: test_points_earned_boundaries[Silver_30] AND test_points_earned_boundaries[Silver_40] fails; test_points_earned_boundaries[Silver_30] raises asserts 3 != 4 AND test_points_earned_boundaries[Silver_40] raises asserts 4 != 6 spec requires the latter.
+ - Requirement: REQ_MBR_003 - Base points shall equal whole dollars spent // 10. SILVER members shall earn 1.5x base points (rounded down); GOLD members shall earn 2x base points.
+ - Root Cause: membership.py lines 49-55 is not checking for Tier.SILVER leading to the point
+   multiplyer (1.5x) not being assigned.
+ - Fix: Add a catch for Tier.SILVER that returns a 1.5x Multiplier to the base with and int modifier to avoid changing data type to a float.
+ - Regression: All pytest.params will be valid.
