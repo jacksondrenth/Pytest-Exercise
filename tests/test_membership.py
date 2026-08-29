@@ -25,15 +25,27 @@ def test_negative_spend_rejected():
     with pytest.raises(ValueError, match="negative"):
         tier_for(-1)
 
+@pytest.mark.req("REQ-MBR-004")
+def test_negative_ship_rejected():
+    with pytest.raises(ValueError, match="negative"):
+        ships_free(-1)
+
+@pytest.mark.req("REQ-MBR-004")
+def test_negative_points_rejected():
+    with pytest.raises(ValueError, match="negative"):
+        points_earned(-1, 1000)
+
 
 # ---------------------------------------------------------------- exercises
 
 @pytest.mark.req("REQ-MBR-001")
 @pytest.mark.parametrize("spend, tier", [
-    # TODO: full boundary table for the three tiers:
-    # {0, 999, 1000, 4999, 5000} plus one interior value each.
-    # Predict each row from the SPEC, not the code.
-    (2500, Tier.SILVER),
+    (0, Tier.BRONZE),
+    (999, Tier.BRONZE),
+    (1000, Tier.SILVER),
+    (4999, Tier.SILVER),
+    (5000, Tier.GOLD),
+    (5001, Tier.GOLD),
 ])
 def test_tier_boundaries(spend, tier):
     assert tier_for(spend) is tier
