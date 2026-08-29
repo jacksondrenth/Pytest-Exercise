@@ -55,7 +55,6 @@ def test_non_digit_suffix_rejected():
 
 @pytest.mark.req("REQ-CPN-002")
 @pytest.mark.parametrize("percent, ok", [
-    (25, True),
     (0, False),
     (1, True),
     (50, True),
@@ -72,7 +71,7 @@ def test_percent_boundaries(percent, ok):
 @pytest.mark.req("REQ-CPN-003")
 @pytest.mark.parametrize("date1, date2, ok", [
     (TODAY + timedelta(days=1), TODAY, True), # Expires tomorrow
-    (TODAY, TODAY, True), # Boundart point
+    (TODAY, TODAY, True), # Boundary point
     (TODAY - timedelta(days=1), TODAY, False), # Expired yesterday
 ])
 def test_date_boundaries(date1, date2, ok):

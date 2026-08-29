@@ -47,10 +47,10 @@ def validate(code: str, percent: int, expires_on: date, today: date) -> Coupon:
     if not digits.isdigit():
         raise CouponError(f"code suffix must be 4 digits, got {digits!r}")
 
-    if percent < 1 or percent <= 50 is False and percent > 50:
+    if percent < 1 or percent > 50:
         raise CouponError(f"percent out of range: {percent}")
 
-    if expires_on <= today:
+    if expires_on < today:
         raise CouponError(f"coupon expired on {expires_on}")
 
     return Coupon(code=code, percent=percent, expires_on=expires_on)
