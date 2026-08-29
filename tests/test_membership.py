@@ -50,20 +50,12 @@ def test_negative_points_rejected():
 def test_tier_boundaries(spend, tier):
     assert tier_for(spend) is tier
 
-
-@pytest.mark.req("REQ-MBR-002")
-def test_free_shipping_at_exactly_35_dollars():
-    """TODO: subtotal_cents=3500. Spec: $35.00 OR MORE ships free.
-    Read the operator, predict, run. Another everyday off-by-one —
-    note how the requirement's words ('or more') translate directly
-    into which operator is correct."""
-    pytest.skip("exercise: write me")
-
-
 @pytest.mark.req("REQ-MBR-002")
 @pytest.mark.parametrize("cents, free", [
-    # TODO: boundary rows {3499, 3500, 3501} once the above settles.
-    (10000, True),
+    (0, False),
+    (3499, False),
+    (3500, True),
+    (3501, True),
 ])
 def test_shipping_boundaries(cents, free):
     assert ships_free(cents) is free
