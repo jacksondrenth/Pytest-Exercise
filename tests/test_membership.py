@@ -61,28 +61,49 @@ def test_shipping_boundaries(cents, free):
     assert ships_free(cents) is free
 
 
+# @pytest.mark.req("REQ-MBR-003")
+# def test_gold_earns_double():
+#     """TODO: gold-level spend, order of $100 -> 20 points."""
+#     pytest.skip("exercise: write me")
+
+
+# @pytest.mark.req("REQ-MBR-003")
+# def test_silver_earns_one_point_five_x():
+#     """TODO: silver-level spend, order of $100 -> spec says 15 points.
+#     Read points_earned() carefully: is there ANY code path that gives
+#     silver 1.5x? What does the function return instead? This is the
+#     missing-branch defect: branch coverage of the existing code can
+#     hit 100% and never notice, because you can't cover a branch that
+#     was never written. Only the requirement flags it. Write the
+#     defect note framing it exactly that way."""
+#     pytest.skip("exercise: write me")
+
+
+# @pytest.mark.req("REQ-MBR-003")
+# def test_points_rounding_floor():
+#     """TODO: pick an order amount where 1.5x produces a half-point
+#     (e.g. $30 base 3 -> 4.5) and pin the 'rounded down' rule from the
+#     spec. Only writable after the silver fix — a regression test that
+#     locks in the rounding decision."""
+#     pytest.skip("exercise: write me (after fix)")
+
 @pytest.mark.req("REQ-MBR-003")
-def test_gold_earns_double():
-    """TODO: gold-level spend, order of $100 -> 20 points."""
-    pytest.skip("exercise: write me")
-
-
-@pytest.mark.req("REQ-MBR-003")
-def test_silver_earns_one_point_five_x():
-    """TODO: silver-level spend, order of $100 -> spec says 15 points.
-    Read points_earned() carefully: is there ANY code path that gives
-    silver 1.5x? What does the function return instead? This is the
-    missing-branch defect: branch coverage of the existing code can
-    hit 100% and never notice, because you can't cover a branch that
-    was never written. Only the requirement flags it. Write the
-    defect note framing it exactly that way."""
-    pytest.skip("exercise: write me")
-
-
-@pytest.mark.req("REQ-MBR-003")
-def test_points_rounding_floor():
-    """TODO: pick an order amount where 1.5x produces a half-point
-    (e.g. $30 base 3 -> 4.5) and pin the 'rounded down' rule from the
-    spec. Only writable after the silver fix — a regression test that
-    locks in the rounding decision."""
-    pytest.skip("exercise: write me (after fix)")
+@pytest.mark.parametrize("annual_spend, order_dollars, points", [
+    pytest.param(         0,              0,                 0, id="Bronze_0"),
+    pytest.param(         0,              9,                 0, id="Bronze_9"),
+    pytest.param(         0,              10,                1, id="Bronze_10"),
+    pytest.param(         0,              30,                3, id="Bronze_30"),
+    pytest.param(         0,              40,                4, id="Bronze_40"),
+    pytest.param(         2500,           0,                 0, id="Silver_0"),
+    pytest.param(         2500,           9,                 0, id="Silver_9"),
+    pytest.param(         2500,           10,                1, id="Silver_10"),
+    pytest.param(         2500,           30,                4, id="Silver_30"),
+    pytest.param(         2500,           40,                6, id="Silver_40"),
+    pytest.param(         7000,           0,                 0, id="Gold_0"),
+    pytest.param(         7000,           9,                 0, id="Gold_9"),
+    pytest.param(         7000,           10,                2, id="Gold_10"),
+    pytest.param(         7000,           30,                6, id="Gold_30"),
+    pytest.param(         7000,           40,                8, id="Gold_40"),
+])
+def test_points_earned_boundaries(annual_spend, order_dollars, points):
+    assert points_earned(annual_spend, order_dollars) == points
