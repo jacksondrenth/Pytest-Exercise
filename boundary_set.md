@@ -9,6 +9,7 @@ tier_for
 1000     -> Silver
 4999     -> Silver
 5000     -> Gold
+Prediction: No defect found
 
 ships_free
 -----------------------------------------
@@ -17,6 +18,7 @@ ships_free
 3499     -> False
 3500     -> True
 3501     -> True
+Prediction: Defect boundary off by one, 3500 will fail
 
 points_earned
 -----------------------------------------
@@ -27,3 +29,4 @@ order_dollars | Base | Silver (1.5x, floor) | Gold (2x) REQ-MBR-003
 30            |  3   |  4   (4.5→floor)     |  6        ← odd base: pins rounding
 40            |  4   |  6   (6.0, exact)    |  8        ← even base: contrast row
 -1            |  ValueError                              REQ-MBR-004
+Prediction: Silver is entirely skipped, so anything with annual spent between 1000 and 4999 inclusive will fail
