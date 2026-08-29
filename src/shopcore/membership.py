@@ -50,6 +50,8 @@ def points_earned(annual_spend: int, order_dollars: int) -> int:
     if order_dollars < 0:
         raise ValueError(f"order cannot be negative: {order_dollars}")
     base = order_dollars // 10
+    if tier_for(annual_spend) is Tier.SILVER:
+        return int(base * 1.50)
     if tier_for(annual_spend) is Tier.GOLD:
         return base * 2
     return base

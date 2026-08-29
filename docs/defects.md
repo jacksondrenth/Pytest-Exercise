@@ -26,25 +26,28 @@
 - Regression: test_date_boundaries rows {expires-tomorrow: valid,
   expires-today: valid, expired-yesterday: rejected}.
   
-## DEF-003 Free shipping rejected at free shipping amount (boundary off-by-one) (REQ_MBR_002)
- - Evidence: test_shipping_boundaries[3500-True] fails;
-   ships_free(3500) raises assert False is True where the spec requires a True
-   statement for free shipping.
- - Requirement: REQ_MBR_002 - Orders with a subtotal of $35.00 or more shall
-   ship free.
- - Root Cause: membership.py line 46 - the reject conditions must be the strict
-   negation of "3500 cents < 3500", i.e. `subtotal_cents <= 3500`; the
-   the implementation uses `subtotal_cents < 3500`, keeping the equality on the
-   wrong side of the negation. Exactly one input value - the boundary point
-   subtotal_cents == 3500 - is misclassified; all interior dates behave
-   correctly which is why only boundary set testing exposes it.
- - Fix: return condition becomes `return subtotal_cents >= 3500`
- - Regression: test_shipping_boundaries rows {0: rejected, 3499: rejected, 3500: valid, 3501: valid}
+## DEF-003: Order at exactly $35.00 does not ship free (boundary off-by-one) (REQ-MBR-002)
+- Evidence: test_shipping_boundaries[3500-True] fails; ships_free(3500)
+  returns False where REQ-MBR-002 requires True. Adjacent rows pass:
+  3499 → False (correct), 3501 → True (correct).
+- Requirement: REQ-MBR-002 — orders with a subtotal of $35.00 or more
+  shall ship free. Note the units seam: the requirement is stated in
+  dollars, the interface takes cents (subtotal_cents), so $35.00 = 3500.
+- Root cause: membership.py line 46 — "or more" makes the qualifying
+  condition `subtotal_cents >= 3500`, but the implementation returns
+  `subtotal_cents > 3500`, excluding the equality case. Exactly one
+  input value — the boundary point 3500 — is misclassified; all values
+  above and below behave correctly, which is why only boundary-value
+  testing at the edge exposes it. Requirement wording ("or more", "at
+  least", "inclusive") maps directly onto operator choice, and this is
+  where that translation dropped the equality.
+- Fix: return condition becomes `return subtotal_cents >= 3500`.
+- Regression: test_shipping_boundaries rows {3499: False, 3500: True,
+  3501: True} — the 3500 row is the discriminating case.
 
 ## Def-004 Points earned system skips silver multiplication rate (REQ_MBR_003)
  - Evidence: test_points_earned_boundaries[Silver_30] AND test_points_earned_boundaries[Silver_40] fails; test_points_earned_boundaries[Silver_30] raises asserts 3 != 4 AND test_points_earned_boundaries[Silver_40] raises asserts 4 != 6 spec requires the latter.
  - Requirement: REQ_MBR_003 - Base points shall equal whole dollars spent // 10. SILVER members shall earn 1.5x base points (rounded down); GOLD members shall earn 2x base points.
- - Root Cause: membership.py lines 49-55 is not checking for Tier.SILVER leading to the point
-   multiplyer (1.5x) not being assigned.
+ - Root Cause: membership.py lines 49-55 the SILVER branch was never implemented — the requirement's 1.5x rule has no corresponding code path at all. The structural coverage cannot detect it.
  - Fix: Add a catch for Tier.SILVER that returns a 1.5x Multiplier to the base with and int modifier to avoid changing data type to a float.
  - Regression: All pytest.params will be valid.
