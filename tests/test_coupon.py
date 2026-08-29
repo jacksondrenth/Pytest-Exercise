@@ -69,7 +69,7 @@ def test_percent_boundaries(percent, ok):
 
 
 @pytest.mark.req("REQ-CPN-003")
-@pytest.mark.parametrize("expires_on, today, ok", [
+@pytest.mark.parametrize("expires_on,       today, ok", [
     pytest.param(TODAY + timedelta(days=1), TODAY, True,  id="expires-tomorrow"),
     pytest.param(TODAY,                     TODAY, True,  id="expires-today-boundary"),
     pytest.param(TODAY - timedelta(days=1), TODAY, False, id="expired-yesterday"),
