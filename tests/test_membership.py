@@ -61,32 +61,6 @@ def test_shipping_boundaries(cents, free):
     assert ships_free(cents) is free
 
 
-# @pytest.mark.req("REQ-MBR-003")
-# def test_gold_earns_double():
-#     """TODO: gold-level spend, order of $100 -> 20 points."""
-#     pytest.skip("exercise: write me")
-
-
-# @pytest.mark.req("REQ-MBR-003")
-# def test_silver_earns_one_point_five_x():
-#     """TODO: silver-level spend, order of $100 -> spec says 15 points.
-#     Read points_earned() carefully: is there ANY code path that gives
-#     silver 1.5x? What does the function return instead? This is the
-#     missing-branch defect: branch coverage of the existing code can
-#     hit 100% and never notice, because you can't cover a branch that
-#     was never written. Only the requirement flags it. Write the
-#     defect note framing it exactly that way."""
-#     pytest.skip("exercise: write me")
-
-
-# @pytest.mark.req("REQ-MBR-003")
-# def test_points_rounding_floor():
-#     """TODO: pick an order amount where 1.5x produces a half-point
-#     (e.g. $30 base 3 -> 4.5) and pin the 'rounded down' rule from the
-#     spec. Only writable after the silver fix — a regression test that
-#     locks in the rounding decision."""
-#     pytest.skip("exercise: write me (after fix)")
-
 @pytest.mark.req("REQ-MBR-003")
 @pytest.mark.parametrize("annual_spend, order_dollars, points", [
     pytest.param(         0,              0,                 0, id="Bronze_0"),

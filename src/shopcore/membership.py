@@ -43,7 +43,7 @@ def tier_for(annual_spend: int) -> Tier:
 def ships_free(subtotal_cents: int) -> bool:
     if subtotal_cents < 0:
         raise ValueError(f"subtotal cannot be negative: {subtotal_cents}")
-    return subtotal_cents > 3500
+    return subtotal_cents >= 3500
 
 
 def points_earned(annual_spend: int, order_dollars: int) -> int:
