@@ -69,14 +69,14 @@ def test_percent_boundaries(percent, ok):
 
 
 @pytest.mark.req("REQ-CPN-003")
-@pytest.mark.parametrize("date1, date2, ok", [
-    (TODAY + timedelta(days=1), TODAY, True), # Expires tomorrow
-    (TODAY, TODAY, True), # Boundary point
-    (TODAY - timedelta(days=1), TODAY, False), # Expired yesterday
+@pytest.mark.parametrize("expires_on, today, ok", [
+    pytest.param(TODAY + timedelta(days=1), TODAY, True,  id="expires-tomorrow"),
+    pytest.param(TODAY,                     TODAY, True,  id="expires-today-boundary"),
+    pytest.param(TODAY - timedelta(days=1), TODAY, False, id="expired-yesterday"),
 ])
-def test_date_boundaries(date1, date2, ok):
+def test_date_boundaries(expires_on, today, ok):
     if ok:
-        assert isinstance(validate("SAVE-1234", 50, date1, date2), Coupon)
+        assert isinstance(validate("SAVE-1234", 50, expires_on, today), Coupon)
     else:
         with pytest.raises(CouponError, match="coupon expired"):
-            validate("SAVE-1234", 50, date1, date2)
+            validate("SAVE-1234", 50, expires_on, today)
