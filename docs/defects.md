@@ -8,8 +8,21 @@
 - Fix: replace condition with `percent <  1 or percent > 50`.
 - Regression: test_percent_boundaries rows {0,1,50,51}.
 
-## DEF-002: Today expiration date is enforeced (REQ-CPN-003)
- - Evidence_ test_date_boundaries[date11-date21-True] fails shopecore.coupon.CouponeError: coupon expired on 2026-08-28; validate("SAVE-1234", 50, TODAY, TODAY) returns CouponError.
- - Requirement: REQ-CPN-003 - A coupon shall be valid through its expiry date inclusive: it is usable when today is on or before expires_on.
- - Root Cause: Coupon.py line 53 - `if expires_on <= today` catches when expires_on == today, this catches when the coupon expires today.
- - Fix: remove `=` from `if expires_on <= today`.
+## DEF-002: Coupon wrongly rejected on its expiry date (boundary off-by-one) (REQ-CPN-003)
+- Evidence: test_date_boundaries[expires-today-boundary] fails;
+  validate("SAVE-1234", 50, TODAY, TODAY) raises
+  CouponError("coupon expired on 2026-08-28") where the spec requires
+  a Coupon to be returned. (Mirror of DEF-001: that defect returns
+  where it should raise; this one raises where it should return.)
+- Requirement: REQ-CPN-003 — a coupon shall be valid through its
+  expiry date inclusive: usable when today is on or before expires_on.
+- Root cause: coupon.py line 53 — the reject condition must be the
+  strict negation of "valid when today <= expires_on", i.e.
+  `expires_on < today`; the implementation uses `expires_on <= today`,
+  keeping the equality on the wrong side of the negation. Exactly one
+  input value — the boundary point expires_on == today — is
+  misclassified; all interior dates behave correctly, which is why
+  only boundary-value testing exposes it.
+- Fix: reject condition becomes `expires_on < today`.
+- Regression: test_date_boundaries rows {expires-tomorrow: valid,
+  expires-today: valid, expired-yesterday: rejected}.
