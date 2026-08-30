@@ -51,3 +51,11 @@
  - Root Cause: membership.py lines 49-55 the SILVER branch was never implemented — the requirement's 1.5x rule has no corresponding code path at all. The structural coverage cannot detect it.
  - Fix: Add a catch for Tier.SILVER that returns a 1.5x Multiplier to the base with and int modifier to avoid changing data type to a float.
  - Regression: All pytest.params will be valid.
+
+ ## DEF-005 Invalid logins for locked account (REQ_ACC_003)
+ - Evidence: test_mcdc_wrong_password_stays_locked raises, test_mcdc_bad_mfa_stays_locked,
+   and test_mcdc_suspended_stays_locked fail from asset True is False, the first test, test_mcdc_wrong_password_stays_locked fails becuase mfa is valid and the account isnt
+   suspended, however the other two tests fail because the login had a correct password only.
+ - Requirements; REQ_ACC_003 - A LOCKED account shall unlock (ACTIVE, counter reset) only when thepassword is correct AND the MFA code is valid AND the account is not suspended.
+ - Root Cause: account.py line [61] "if password_ok or mfa_ok and not self.suspended" has an OR    statement that creates scenarios where either a correct password would always make a LOCKED account into an ACTIVE account OR a valid MFA login/suspended account would create a valid login as long it has a correct password, when all three is need to reactivate a locked account.
+ - Fix 

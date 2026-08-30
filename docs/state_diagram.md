@@ -11,9 +11,6 @@ LOCKED    --->     ACTIVE, with failed password
 LOCKED    --->     ACTIVE, with failed invalid MFA
 LOCKED    --->     ACTIVE, with failed suspended account
 
-LOCKED ---> ACTIVE
-SUSPENDED ----> ACTIVE
-
 gap note: there is a gap in the requriements, no requirement specifies the credential rule for login on an ACTIVE account, my assumption is both password & mfa to login, since it is
 strange to only have mfa for account recovery.
 
