@@ -13,6 +13,8 @@ LOCKED    --->     ACTIVE, with failed suspended account
 
 gap note: there is a gap in the requriements, no requirement specifies the credential rule for login on an ACTIVE account, my assumption is both password & mfa to login, since it is
 strange to only have mfa for account recovery.
+gap note 2: failed_attempts doesn't specify if it matters to go past three,
+by assumption, it shouldn't matter, since three locks the accont
 
 MC/DC
 A = Correct password
