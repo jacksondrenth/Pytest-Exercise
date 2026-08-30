@@ -58,7 +58,7 @@ class Account:
             return False
 
         # LOCKED: REQ-ACC-003 — unlock needs password AND mfa AND not suspended
-        if password_ok or mfa_ok and not self.suspended:
+        if password_ok and mfa_ok and not self.suspended:
             self.failed_attempts = 0
             self._transition(State.ACTIVE)
             return True
